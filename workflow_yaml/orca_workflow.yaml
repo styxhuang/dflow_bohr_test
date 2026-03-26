@@ -1,0 +1,203 @@
+metadata:
+  annotations: {}
+  generateName: orca-hsp-workflow-
+  labels: {}
+spec:
+  arguments:
+    parameters: []
+  entrypoint: orca-parallel-dag
+  podGC: {}
+  serviceAccountName: argo
+  templates:
+  - dag:
+      tasks:
+      - arguments:
+          artifacts: []
+          parameters: []
+        depends: ''
+        hooks: {}
+        name: orca-0
+        template: orca-0
+      - arguments:
+          artifacts: []
+          parameters: []
+        depends: ''
+        hooks: {}
+        name: orca-1
+        template: orca-1
+      - arguments:
+          artifacts: []
+          parameters: []
+        depends: ''
+        hooks: {}
+        name: orca-2
+        template: orca-2
+      - arguments:
+          artifacts: []
+          parameters: []
+        depends: ''
+        hooks: {}
+        name: orca-3
+        template: orca-3
+      - arguments:
+          artifacts: []
+          parameters: []
+        depends: ''
+        hooks: {}
+        name: orca-4
+        template: orca-4
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations: {}
+    name: orca-parallel-dag
+    outputs:
+      artifacts: []
+      parameters: []
+    parallelism: 10
+  - initContainers: []
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations:
+        workflows.argoproj.io/progress: 0/1
+      labels: {}
+    name: orca-0
+    nodeSelector: {}
+    outputs:
+      artifacts: []
+      parameters: []
+    script:
+      command:
+      - sh
+      image: registry.dp.tech/dptech/prod-13629/orca-xtb:6.0.0_6.7.1
+      resources: {}
+      source: "export ORCA_ALLOW_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        export PRTE_ALLOW_RUN_AS_ROOT=1\nexport PRTE_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        \n# \u8FD0\u884C ORCA\ncd /data\n/root/orca600/orca M2A-Dimer.inp > M2A-Dimer.out\
+        \ 2>&1\n\n# \u8F93\u51FA\u5B8C\u6210\u4FE1\u606F\necho \"==========================================\"\
+        \necho \"Task ID: 0\"\necho \"Task Name: M2A-Dimer\"\necho \"Completed at:\
+        \ $(date)\"\necho \"==========================================\"\n"
+      volumeMounts: []
+    sidecars: []
+    tolerations: []
+    volumes: []
+  - initContainers: []
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations:
+        workflows.argoproj.io/progress: 0/1
+      labels: {}
+    name: orca-1
+    nodeSelector: {}
+    outputs:
+      artifacts: []
+      parameters: []
+    script:
+      command:
+      - sh
+      image: registry.dp.tech/dptech/prod-13629/orca-xtb:6.0.0_6.7.1
+      resources: {}
+      source: "export ORCA_ALLOW_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        export PRTE_ALLOW_RUN_AS_ROOT=1\nexport PRTE_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        \n# \u8FD0\u884C ORCA\ncd /data\n/root/orca600/orca M1H-Dimer.inp > M1H-Dimer.out\
+        \ 2>&1\n\n# \u8F93\u51FA\u5B8C\u6210\u4FE1\u606F\necho \"==========================================\"\
+        \necho \"Task ID: 1\"\necho \"Task Name: M1H-Dimer\"\necho \"Completed at:\
+        \ $(date)\"\necho \"==========================================\"\n"
+      volumeMounts: []
+    sidecars: []
+    tolerations: []
+    volumes: []
+  - initContainers: []
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations:
+        workflows.argoproj.io/progress: 0/1
+      labels: {}
+    name: orca-2
+    nodeSelector: {}
+    outputs:
+      artifacts: []
+      parameters: []
+    script:
+      command:
+      - sh
+      image: registry.dp.tech/dptech/prod-13629/orca-xtb:6.0.0_6.7.1
+      resources: {}
+      source: "export ORCA_ALLOW_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        export PRTE_ALLOW_RUN_AS_ROOT=1\nexport PRTE_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        \n# \u8FD0\u884C ORCA\ncd /data\n/root/orca600/orca M1I-Dimer.inp > M1I-Dimer.out\
+        \ 2>&1\n\n# \u8F93\u51FA\u5B8C\u6210\u4FE1\u606F\necho \"==========================================\"\
+        \necho \"Task ID: 2\"\necho \"Task Name: M1I-Dimer\"\necho \"Completed at:\
+        \ $(date)\"\necho \"==========================================\"\n"
+      volumeMounts: []
+    sidecars: []
+    tolerations: []
+    volumes: []
+  - initContainers: []
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations:
+        workflows.argoproj.io/progress: 0/1
+      labels: {}
+    name: orca-3
+    nodeSelector: {}
+    outputs:
+      artifacts: []
+      parameters: []
+    script:
+      command:
+      - sh
+      image: registry.dp.tech/dptech/prod-13629/orca-xtb:6.0.0_6.7.1
+      resources: {}
+      source: "export ORCA_ALLOW_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        export PRTE_ALLOW_RUN_AS_ROOT=1\nexport PRTE_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        \n# \u8FD0\u884C ORCA\ncd /data\n/root/orca600/orca M4A-Dimer.inp > M4A-Dimer.out\
+        \ 2>&1\n\n# \u8F93\u51FA\u5B8C\u6210\u4FE1\u606F\necho \"==========================================\"\
+        \necho \"Task ID: 3\"\necho \"Task Name: M4A-Dimer\"\necho \"Completed at:\
+        \ $(date)\"\necho \"==========================================\"\n"
+      volumeMounts: []
+    sidecars: []
+    tolerations: []
+    volumes: []
+  - initContainers: []
+    inputs:
+      artifacts: []
+      parameters: []
+    metadata:
+      annotations:
+        workflows.argoproj.io/progress: 0/1
+      labels: {}
+    name: orca-4
+    nodeSelector: {}
+    outputs:
+      artifacts: []
+      parameters: []
+    script:
+      command:
+      - sh
+      image: registry.dp.tech/dptech/prod-13629/orca-xtb:6.0.0_6.7.1
+      resources: {}
+      source: "export ORCA_ALLOW_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT=1\nexport OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        export PRTE_ALLOW_RUN_AS_ROOT=1\nexport PRTE_ALLOW_RUN_AS_ROOT_CONFIRM=1\n\
+        \n# \u8FD0\u884C ORCA\ncd /data\n/root/orca600/orca M4I-Dimer.inp > M4I-Dimer.out\
+        \ 2>&1\n\n# \u8F93\u51FA\u5B8C\u6210\u4FE1\u606F\necho \"==========================================\"\
+        \necho \"Task ID: 4\"\necho \"Task Name: M4I-Dimer\"\necho \"Completed at:\
+        \ $(date)\"\necho \"==========================================\"\n"
+      volumeMounts: []
+    sidecars: []
+    tolerations: []
+    volumes: []
+  volumeClaimTemplates: []
+status:
+  outputs:
+    artifacts: []
+    parameters: []
